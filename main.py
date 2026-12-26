@@ -5,8 +5,8 @@ import os
 from pathlib import Path
 
 LINE = (
-    "Sorry — my brain heard 'quick 15-minute sync,' checked the clock "
-    "at hour three, and switched us both to power-saving mode."
+    "Sorry — my brain heard 'quick 15-minute sync,' saw hour three "
+    "on the clock, and switched us both to power-saving mode."
 )
 
 
@@ -21,7 +21,7 @@ def output_dir() -> Path:
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 160
+    assert 1 <= len(LINE) <= 160 and "\n" not in LINE
     directory = output_dir()
     directory.mkdir(parents=True, exist_ok=True)
     (directory / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
